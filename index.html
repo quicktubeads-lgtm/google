@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Login</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .box {
+        background: white;
+        padding: 30px;
+        width: 350px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+    .alert {
+        background: red;
+        color: white;
+        padding: 12px;
+        font-size: 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+    .title {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #333;
+    }
+    .subtext {
+        color: #555;
+        margin-bottom: 25px;
+    }
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        font-size: 17px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        font-size: 20px;
+        font-weight: bold;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    button:hover {
+        opacity: 0.9;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <div class="alert">Security Alert</div>
+
+    <div class="title">Account Login</div>
+    <div class="subtext">Sign in securely to continue</div>
+
+    <form onsubmit="saveData(); return false;">
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Sign in</button>
+    </form>
+</div>
+
+<script>
+function saveData() {
+    let email = document.getElementById("email").value;
+    let pass = document.getElementById("password").value;
+
+    // Example: Save locally (for learning purposes)
+    localStorage.setItem("savedEmail", email);
+    localStorage.setItem("savedPass", pass);
+
+    alert("Login data saved locally for demo!");
+}
+</script>
+
+</body>
+</html>
